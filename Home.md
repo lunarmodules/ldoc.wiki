@@ -442,44 +442,7 @@ a current limitation is that the master module must be processed before the subm
 
 See the `tests/submodule` example for how this works in practice.
 
-## Differences from LuaDoc
-
-LDoc only does 'module' documentation, so the idea of 'files' is redundant.
-
-One added convenience is that it is easier to name entities:
-
-```lua
-------------
--- a simple module.
--- (LuaDoc)
--- @class module
--- @name simple
-```
-
-becomes:
-
-```lua
-------------
--- a simple module.
--- (LDoc)
--- @module simple
-```
-
-This is because type names (like 'function', 'module', 'table', etc) can function as tags.
-LDoc also provides a means to add new types (e.g. 'macro') using a configuration file which
-can be shipped with the source. If you become bored with typing 'param' repeatedly then you
-can define an alias for it, such as 'p'. This can also be specified in the configuration file.
-
-LDoc will also work with C/C++ files, since extension writers clearly have the same
-documentation needs as Lua module writers.
-
-LDoc allows you to attach a _type_ to a parameter or return value with `tparam` or `treturn`,
-and gives the documenter the option to use Markdown to parse the contents of comments.
-You may also include code examples which will be prettified, and readme files which will be
-rendered with Markdown and contain prettified code blocks.
-
-
-### Which files are processed?
+## Which files are processed?
 
 By default, LDoc will process any file ending in '.lua' or '.luadoc' in a specified
 directory; you may point it to a single file as well. A 'project' usually consists of many
@@ -511,7 +474,7 @@ examples of use; there can be multiple such tags:
 -- @return second part
 -- @usage local hello,world = split2("hello world")
 -- @see split
-function split2(s,delim) .. end
+function split2(s,delim) ... end
 ```
 
 Here it's assumed that 'split' is a function defined in the same module. If you wish to link
